@@ -1,0 +1,6 @@
+# Example environment variables for linkedin_post.py
+# Get your LinkedIn access token by creating an app at https://www.linkedin.com/developers/
+# Add the w_member_social permission and generate an access token
+
+LINKEDIN_ACCESS_TOKEN=your_long_lived_access_token_here
+LINKEDIN_AUTHOR_URN=urn:li:person:xxxxxxxxxxxx

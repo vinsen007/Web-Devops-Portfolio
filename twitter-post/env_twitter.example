@@ -1,0 +1,4 @@
+# Example environment variables for twitter_post.py
+# Get your Twitter (X) API Bearer Token by creating a project at https://developer.twitter.com/
+
+TWITTER_BEARER_TOKEN=your_bearer_token_here
