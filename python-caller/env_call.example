@@ -1,0 +1,5 @@
+# Example environment variables for make_call.py
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=your_auth_token
+FROM_PHONE=+1234567890   # Your Twilio phone number
+TO_PHONE=+919876543210   # Destination phone number

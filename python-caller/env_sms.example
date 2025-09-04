@@ -1,0 +1,22 @@
+# Example environment variables for send_sms.py
+# Choose provider: twilio, sns, or gateway
+SMS_PROVIDER=twilio
+
+# Twilio
+TWILIO_ACCOUNT_SID=ACxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+TWILIO_AUTH_TOKEN=your_auth_token
+FROM_PHONE=+1234567890
+TO_PHONE=+919876543210
+
+# AWS SNS (if using provider 'sns')
+AWS_REGION=ap-south-1
+# AWS credentials should be configured via AWS CLI or env vars (AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY)
+
+# Email-to-SMS gateway (carrier dependent)
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your@gmail.com
+SMTP_PASS=your_app_password_or_smtp_password
+FROM_EMAIL=your@gmail.com
+GATEWAY_DOMAIN=vtext.com   # Example: for Verizon (US) use vtext.com
+TO_NUMBER=919876543210     # number without plus for many gateways (varies by carrier)
