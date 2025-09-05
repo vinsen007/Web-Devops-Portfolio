@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vinayak Sen • DevOps Projects Portfolio</title>
+  <meta name="description" content="Portfolio showcasing DevOps projects with Git, Docker, Kubernetes, Jenkins, and Ansible." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* same styles you already had */
+    :root{--bg:#0b0d10;--panel:#0f1318;--ink:#e8f0ff;--muted:#9fb3c8;--accent:#00e5ff;--accent-2:#00ffa6;--grid:#1a212a;--border:#1b2430;}
+    *{box-sizing:border-box}html,body{height:100%}
+    body{margin:0;background:radial-gradient(1200px 800px at 80% -10%,#0f1b26 0%,#0b0d10 40%,#0b0d10 100%);color:var(--ink);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial;}
+    #bg-canvas{position:fixed;inset:0;z-index:-1;filter:contrast(110%);}
+    .nav{position:sticky;top:0;z-index:10;display:flex;gap:16px;align-items:center;justify-content:space-between;padding:14px 22px;background:linear-gradient(to bottom,rgba(11,13,16,.85),rgba(11,13,16,.55));backdrop-filter:blur(6px);border-bottom:1px solid var(--border)}
+    .brand{font-weight:800;letter-spacing:.4px;color:var(--accent)}
+    .nav a{color:var(--muted);text-decoration:none;font-weight:500;margin-left:16px}.nav a:hover{color:var(--accent)}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#001018;border:none;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(0,229,255,.2);}
+    .btn:active{transform:translateY(1px)}
+    .hero{max-width:1100px;margin:48px auto 12px;padding:0 20px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+    .title{font-size:clamp(28px,5vw,48px);line-height:1.05;margin:0 0 12px 0}
+    .subtitle{color:var(--muted);font-size:clamp(14px,2.3vw,17px)}
+    .hero-card{background:linear-gradient(180deg,#0f1318,#0a0d11);border:1px solid var(--border);border-radius:16px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+    .section{max-width:1100px;margin:36px auto;padding:0 20px}
+    .section h2{font-size:22px;color:var(--accent);letter-spacing:.6px;margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+    .case{background:linear-gradient(180deg,#0e1217,#0b0e13);border:1px solid var(--border);border-radius:16px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+    .case .hdr{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#0f151c,#0b0e13)}
+    .tag{font-family:"JetBrains Mono",monospace;color:var(--accent-2);font-size:12px;background:#062a22;border:1px solid #164f41;padding:4px 8px;border-radius:999px}
+    .pane{padding:14px 16px;color:var(--muted);border-top:1px dashed #26323f}
+    .diagram{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,#0a0f16,#0f1622);border:1px dashed #2a3a4c;border-radius:12px;display:grid;place-items:center;color:#6ea8ff;margin-top:10px}
+    footer{max-width:1100px;margin:40px auto 60px;padding:0 20px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between}
+    .links a{color:var(--muted);text-decoration:none;margin-right:14px}.links a:hover{color:var(--accent)}
+    @media (max-width:880px){.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <nav class="nav">
+    <div class="brand">$ Whoami — Vinayak&nbsp;Sen</div>
+    <div>
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="btn" onclick="downloadResume()">Resume ⤓</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-card">
+      <h1 class="title">Hi, I’m Vinayak Sen</h1>
+      <p class="subtitle">A passionate DevOps Engineer with hands-on experience in Docker, Kubernetes, Jenkins, and Ansible. I specialize in building scalable, automated, and containerized infrastructure and designing CI/CD pipelines from scratch. My projects showcase practical implementations of automation, orchestration, and cloud-native solutions, reflecting a problem-solving approach that bridges development and operations seamlessly.</p>
+    </div>
+    <div class="hero-card">
+      <div class="diagram"><h1>⚡</h1> <h1>Tech Stack</h1></div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:12px">
+        <button class="btn" onclick="openCase('git')">LINUX(RHEL & UBUNTU)</button>
+        <button class="btn" onclick="openCase('git')">LINUX(RHCSA CERTIFIED)</button>
+        <button class="btn" onclick="openCase('docker')">Docker</button>
+        <button class="btn" onclick="openCase('k8s')">Kubernetes</button>
+        <button class="btn" onclick="openCase('jenkins')">Jenkins</button>
+        <button class="btn" onclick="openCase('ansible')">Ansible</button>
+        <button class="btn" onclick="openCase('ansible')">Git & GitHub</button>
+        <button class="btn" onclick="openCase('ansible')">AWS</button>
+        <button class="btn" onclick="openCase('ansible')">CI-CD Pipelines</button>
+         <button class="btn" onclick="openCase('ansible')">Bash</button>
+      </div>
+    </div>
+  </header>
+
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="cases">
+      <article class="case">
+        <div class="hdr"><strong>Ansible Cluster in Docker Container & Kubernetes Pod</strong><span class="tag">Jenkins</span></div>
+        <div class="pane">Deployed an Ansible Cluster with Master and Managed Nodes using Docker containers and Kubernetes pods, leveraging SSH automation and playbooks for configuration management, achieving a lightweight lab setup in Docker and scalable orchestration in Kubernetes</div>
+        <div class="pane"><a href="https://github.com/vinsen007/Ansible-Cluster-in-Docker-Container-Kubernetes-Pod.git
+" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+      <article class="case">
+        <div class="hdr"><strong>Jenkins Cluster in Docker Container & Kubernetes Pod</strong><span class="tag">Docker</span></div>
+        <div class="pane">Built a Jenkins Cluster with Master in Docker and scalable Agents in Kubernetes Pods to enable distributed CI/CD pipelines.</div>
+        <div class="pane"><a href="https://github.com/vinsen007/docker-jenkins.git" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+      <article class="case">
+        <div class="hdr"><strong>Dockerized Web App using Ansible Playbook on Kubernetes Cluster</strong><span class="tag">K8s</span></div>
+        <div class="pane">Deployed a Dockerized Web App on a Kubernetes Cluster using Ansible Playbooks to automate image building, container deployment, and configuration management.</div>
+        <div class="pane"><a href="https://github.com/vinsen007/devops-flask-k8s-ansible.git" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+      <article class="case">
+        <div class="hdr"><strong>Deploy a Dockerized Web App using Ansible Playbook on Kubernetes Cluster</strong><span class="tag">Ansible</span></div>
+        <div class="pane">Automated deployment of a Dockerized Web App on a Kubernetes Cluster using Ansible Playbooks, streamlining image builds, container orchestration, and configuration management for scalable application delivery.</div>
+        <div class="pane"><a href="https://github.com/vinsen007/Docker_image_CD_using_jenkins.git" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+      <article class="case">
+        <div class="hdr"><strong>Automate Docker Image Creation and Deployment using Jenkins Pipeline</strong><span class="tag">Git</span></div>
+        <div class="pane">Automated Docker image creation and deployment using a Jenkins Pipeline, enabling continuous integration and delivery with streamlined build, test, and deployment workflows.</div>
+        <div class="pane"><a href="https://github.com/vinsen007/Ansible-Driven-Configuration-Management.git" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+      <article class="case">
+        <div class="hdr"><strong>Configure CI/CD Pipeline: Jenkins + Ansible + Docker (All from Scratch)</strong><span class="tag">Git</span></div>
+        <div class="pane">Configured a complete CI/CD pipeline from scratch using Jenkins, Ansible, and Docker, automating code build, containerization, deployment, and infrastructure management for end-to-end DevOps workflows.</div>
+        <div class="pane"><a href="https://github.com/vinsen007/devops-ci-cd-project.git" target="_blank" class="btn">GitHub ⤴</a></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About</h2>
+    <p class="muted">I am a DevOps Engineer with hands-on experience in automation, containerization, and orchestration. I have worked on projects such as building an Ansible Cluster with Docker and Kubernetes, deploying a Jenkins Cluster with Master and Agents, automating the deployment of Dockerized web applications using Ansible Playbooks, and configuring end-to-end CI/CD pipelines with Jenkins, Ansible, and Docker. Additionally, I hold the RHCSA certification, which validates my expertise in RHEL 9 system administration, networking, storage, and automation. These experiences reflect my ability to design scalable, automated, and efficient DevOps workflows.</p>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact</h2>
+    <p>Email: <a href="mailto:vinayaksen2448@gmail.com" class="muted">vinayaksen2448@gmail.com</a> • GitHub: <a class="muted" href="https://github.com/vinsen007">github.com/vinsen007</a> • LinkedIn: <a class="muted" href="https://linkedin.com/in/vinayak-sen-b71110198">linkedin.com/in/vinayak-sen</a></p>
+  </section>
+
+  <footer>
+    <div class="muted">© <span id="y"></span> Vinayak Sen — DevOps Portfolio</div>
+    <div class="links"><a href="#projects">Projects</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  </footer>
+
+  <script>
+    // Year update
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    // Particle background (same as your version)
+    const c=document.getElementById('bg-canvas');const x=c.getContext('2d');let W,H,pts=[];const N=80;const MAXD=130;const SPEED=.25;
+    function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+    function init(){pts=[...Array(N)].map(()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*SPEED,vy:(Math.random()-.5)*SPEED}));}
+    function step(){x.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;x.fillStyle='rgba(0,229,255,.7)';x.fillRect(p.x,p.y,1.5,1.5);}for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j];const dx=a.x-b.x,dy=a.y-b.y;const d=Math.hypot(dx,dy);if(d<MAXD){x.strokeStyle=`rgba(0,229,255,${1-d/MAXD})`;x.lineWidth=.6;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}}}requestAnimationFrame(step)}
+    resize();init();step();addEventListener('resize',()=>{resize();init()});
+
+    // Scroll to project cards
+    function openCase(key){document.querySelector('.case').scrollIntoView({behavior:'smooth'});}
+    function downloadResume(){window.location.href='VINAYAK-SEN-RESUME.pdf';}
+  </script>
+</body>
+</html>
